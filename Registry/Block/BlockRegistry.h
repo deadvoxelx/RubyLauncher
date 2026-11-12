@@ -30,6 +30,7 @@ struct BlockDefinition {
     int dropAux = 0;
     bool dropPending = false;
     bool transparent = false;
+    int baseItemType = -1;
 
     EBlockTool tool = BlockTool_Pickaxe;
 
@@ -48,7 +49,9 @@ struct PendingBlockDrop
 
 class BlockRegistry {
 public:
-    static int nextItemId();
+    static int nextItemId(const std::string &key = std::string());
+
+    static bool isBlockIdFree(int id);
 
     static int maxBlockCount();
 
